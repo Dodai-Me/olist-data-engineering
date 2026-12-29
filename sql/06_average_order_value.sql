@@ -1,6 +1,6 @@
--- Q6: Average order value
+-- Q6: Average order value for delivered orders (price only, freight excluded)
 
-SELECT AVG(total_price) AS avg_items
+SELECT ROUND(AVG(total_price), 2) AS avg_order_value
 FROM (
 	SELECT o.order_id, SUM(oi.price) AS total_price
 	FROM orders o
